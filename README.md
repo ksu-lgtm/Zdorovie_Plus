@@ -1,11 +1,5 @@
 # МедЛайф — веб-приложение медицинского центра (PHP + MySQL)
 
-## Запуск в Open Server
-1. Скопируйте папку `medlife` в `OpenServer/domains/` (получится `domains/medlife`). Запустите Open Server.
-2. Откройте phpMyAdmin → вкладка «Импорт» → выберите `database/medlife_db.sql` → «Вперёд». База `medlife` создастся сама.
-3. Проверьте `config/database.php`: по умолчанию `localhost`, пользователь `root`, пароль пустой.
-4. Откройте в браузере `http://medlife/`. В настройках модуля PHP должны быть включены `mysqli` и `openssl`.
-
 ## Тестовые учётные записи
 | Роль | Email | Пароль |
 |---|---|---|
