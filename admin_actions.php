@@ -1,5 +1,4 @@
 <?php
-// admin_actions.php — обработчик действий администратора (только POST)
 require_once __DIR__ . '/config/database.php';
 require_admin();
 if ($_SERVER['REQUEST_METHOD'] !== 'POST')
@@ -20,14 +19,14 @@ function done($msg, $type = 'ok')
 
 switch ($action) {
 
-    // ---------- записи к врачам ----------
+    // записи к врачам
     case 'appt_confirm':
         db_exec("UPDATE appointments SET status='confirmed' WHERE id=? AND status='pending'", 'i', [$id]);
         done('Запись подтверждена');
     case 'appt_reject':
         db_exec("UPDATE appointments SET status='rejected' WHERE id=? AND status IN ('pending','confirmed')", 'i', [$id]);
         done('Запись отклонена');
-    case 'appt_result': // результат приёма: диагноз по МКБ-10 + статус «Приём состоялся»
+    case 'appt_result': 
         $a = db_one("SELECT id FROM appointments WHERE id=? AND status='confirmed'", 'i', [$id]);
         if (!$a)
             done('Результат можно внести только для подтверждённой записи', 'err');
@@ -142,7 +141,7 @@ switch ($action) {
         mysqli_rollback($link);
         done('Ошибка', 'err');
 
-    // ---------- врачи ----------
+    // врачи
     case 'doctor_save':
         $name = trim($_POST['name'] ?? '');
         $sid = (int) ($_POST['specialty_id'] ?? 0);
@@ -164,7 +163,7 @@ switch ($action) {
         db_exec('UPDATE doctors SET is_active=0 WHERE id=?', 'i', [$id]);
         done('Врач скрыт с сайта (история приёмов сохранена)');
 
-    // ---------- палаты ----------
+    //  палаты
     case 'room_toggle':
         $r = db_one('SELECT * FROM rooms WHERE id=?', 'i', [$id]);
         if (!$r)
